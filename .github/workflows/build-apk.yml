@@ -34,17 +34,16 @@ jobs:
       - name: Android SDK
         uses: android-actions/setup-android@v4
 
+      
       - name: Configure SDK
-        shell: bash
         run: |
-          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
-          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses
-          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --install \
+          sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0" \
             "ndk;27.0.12077973" \
             "cmake;3.22.1"
+
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
